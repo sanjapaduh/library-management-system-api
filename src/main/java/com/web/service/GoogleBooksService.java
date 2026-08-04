@@ -4,7 +4,6 @@ import com.web.entity.Book;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
-import org.springframework.web.util.UriComponentsBuilder;
 
 import com.fasterxml.jackson.databind.JsonNode;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -31,17 +30,11 @@ public class GoogleBooksService {
     private final ObjectMapper objectMapper = new ObjectMapper();
 
     public List<Book> getDefaultBooks() {
-        return fetchBooks(defaultQuery, defaultMaxResult);
+        return fetchBooks(defaultQuery, defaultMaxResult, 0);
     }
 
-    public List<Book> fetchBooks(String query, int maxResults) {
-//        String url = UriComponentsBuilder.fromHttpUrl(apiUrl)
-//                .queryParam("q", query)
-//                .queryParam("maxResults", maxResults)
-//                .queryParam("key", apiKey)
-//                .toUriString();
-
-        String url = String.format("%s?q=%s&maxResults=%s&key=%s", apiUrl, query, maxResults, apiKey);
+    public List<Book> fetchBooks(String query, int maxResults, int startIndex) {
+        String url = String.format("%s?q=%s&maxResults=%s&startIndex=%s&key=%s", apiUrl, query, maxResults, startIndex, apiKey);
         List<Book> books = new ArrayList<>();
 
         try {
@@ -77,7 +70,7 @@ public class GoogleBooksService {
     }
 
     public List<Book> searchBooks(String query) {
-        return fetchBooks(query, defaultMaxResult);
+        return fetchBooks(query, defaultMaxResult, 0);
     }
 
     public Book getBookById(String id) {

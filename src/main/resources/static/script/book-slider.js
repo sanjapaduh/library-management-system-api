@@ -1,13 +1,14 @@
 const PER_PAGE = 6;
-const GAP_PX = 32; // 2rem ≈ 32px
-
-const track = document.getElementById("track");
-const prevBtn = document.getElementById("book-prev");
-const nextBtn = document.getElementById("book-next");
+const GAP_PX = 32;
 
 let currentPage = 0;
 
 export function initBookSlider() {
+    const track = document.getElementById("track");
+    const prevBtn = document.getElementById("book-prev");
+    const nextBtn = document.getElementById("book-next");
+    if (!track || !prevBtn || !nextBtn) return;
+
     const cards = track.querySelectorAll(".book-card");
     if (cards.length === 0) return;
 

@@ -11,189 +11,49 @@
 
             <section class="katalog">
 
-                <div class="user-account__data">
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
+                <div class="catalog-search">
+                    <form th:action="@{/catalog}" method="get" class="catalog-search__form">
+                        <input type="text" name="q" class="catalog-search__input"
+                               th:value="${query}" placeholder="Search books..." autofocus>
+                        <button type="submit" class="btn btn--orange catalog-search__btn">Search</button>
+                        <a th:href="@{/catalog}" class="btn catalog-search__clear" th:if="${query != null and !query.isEmpty()}">Clear</a>
+                    </form>
+                </div>
 
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
+                <div class="catalog-count" th:if="${books != null and !books.isEmpty()}">
+                    <span th:text="'Found ' + ${#lists.size(books)} + ' books'"></span>
+                </div>
+
+                <div class="catalog-grid" th:if="${books != null and !books.isEmpty()}">
+                    <div class="catalog-card" th:each="book : ${books}">
+                        <a th:href="@{'/book/' + ${book.googleBooksId}}" class="catalog-card__link">
+                            <img th:src="${book.img}" th:alt="${book.title}" class="catalog-card__img">
+                            <div class="catalog-card__body">
+                                <h3 class="catalog-card__title" th:text="${book.title}">title</h3>
+                                <p class="catalog-card__author" th:text="${book.author}">author</p>
+                                <div class="catalog-card__rating">
+                                    <span class="catalog-card__stars">
+                                        <span th:if="${book.rating >= 1}">★</span><span th:if="${book.rating >= 2}">★</span><span th:if="${book.rating >= 3}">★</span><span th:if="${book.rating >= 4}">★</span><span th:if="${book.rating >= 5}">★</span>
+                                        <span th:if="${book.rating == 0}" style="color: #555;">☆☆☆☆☆</span>
+                                    </span>
+                                    <span class="catalog-card__rating-count" th:if="${book.reviews > 0}" th:text="${book.reviews}">0</span>
+                                </div>
                             </div>
-                        </div>
+                        </a>
                     </div>
+                </div>
 
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
+                <div class="catalog-empty" th:if="${books == null or books.isEmpty()}">
+                    <p>No books found.</p>
+                    <a th:href="@{/catalog}" class="btn btn--orange">Back to catalog</a>
+                </div>
 
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="user__book-card">
-                        <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                        <div class="user__book-card-body">
-                            <h3 class="user__book-card-title">book title</h3>
-                            <p class="user__book-card-author">author</p>
-                            <div class="user__book-card-stars">
-                                ★★★★★
-                                <span class="user__book-card__rating-count">25.111</span>
-                            </div>
-                        </div>
-                    </div>
-
+                <div class="catalog-pagination" th:if="${books != null and !books.isEmpty()}">
+                    <a th:href="@{/catalog(q=${query}, page=${prevPage})}" class="btn catalog-pagination__btn"
+                       th:classappend="${currentPage > 1} ? '' : 'catalog-pagination__btn--disabled'">Previous</a>
+                    <span class="catalog-pagination__info" th:text="'Page ' + ${currentPage}"></span>
+                    <a th:href="@{/catalog(q=${query}, page=${nextPage})}" class="btn catalog-pagination__btn"
+                       th:classappend="${hasNext} ? '' : 'catalog-pagination__btn--disabled'">Next</a>
                 </div>
 
             </section>

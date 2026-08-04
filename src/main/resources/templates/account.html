@@ -54,189 +54,26 @@
 
         <section class="user user--book">
 
-            <h2 class="user-book__title">Readed book</h2>
+            <h2 class="user-book__title">Readed books</h2>
 
             <div class="user-account__data">
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
 
+                <div class="user__book-card" th:each="book : ${readBooks}">
+                    <img th:src="${book.img != null and !book.img.isEmpty() ? book.img : 'https://placehold.co/175x250/2C3038/F0F0F0?text=Book'}"
+                         th:alt="${book.title}" class="user__book-card-img">
                     <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
+                        <h3 class="user__book-card-title" th:text="${book.title}">title</h3>
+                        <p class="user__book-card-author" th:text="${book.author}">author</p>
                         <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
+                            <span th:if="${book.rating != null and book.rating >= 1}">★</span><span th:if="${book.rating != null and book.rating >= 2}">★</span><span th:if="${book.rating != null and book.rating >= 3}">★</span><span th:if="${book.rating != null and book.rating >= 4}">★</span><span th:if="${book.rating != null and book.rating >= 5}">★</span>
+                            <span th:if="${book.rating == null or book.rating == 0}" style="color: #555;">☆☆☆☆☆</span>
+                            <span class="user__book-card__rating-count" th:if="${book.pageCount != null and book.pageCount > 0}" th:text="${book.pageCount + ' p'}">0</span>
                         </div>
                     </div>
                 </div>
 
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="user__book-card">
-                    <img src="https://placehold.co/175x250" alt="book.title" class="user__book-card-img">
-
-                    <div class="user__book-card-body">
-                        <h3 class="user__book-card-title">book title</h3>
-                        <p class="user__book-card-author">author</p>
-                        <div class="user__book-card-stars">
-                            ★★★★★
-                            <span class="user__book-card__rating-count">25.111</span>
-                        </div>
-                    </div>
+                <div class="user__book-card user__book-card--add" id="addBookBtn">
+                    <div class="user__book-card-add-icon">+</div>
                 </div>
 
             </div>
@@ -247,6 +84,51 @@
     </main>
 
     <footer th:replace="~{fragments/footer :: footer}"></footer>
+
+    <div class="modal-overlay" id="addBookModal">
+        <div class="modal">
+            <button class="modal__close" id="modalClose">&times;</button>
+            <h2 class="modal__title">Add a book</h2>
+            <form th:action="@{/account/books/add}" method="post" class="modal__form">
+                <label class="modal__field">
+                    <span class="modal__label">Title *</span>
+                    <input type="text" name="title" class="modal__input" required>
+                </label>
+                <label class="modal__field">
+                    <span class="modal__label">Author</span>
+                    <input type="text" name="author" class="modal__input">
+                </label>
+                <label class="modal__field">
+                    <span class="modal__label">Rating (1-5)</span>
+                    <input type="number" name="rating" class="modal__input" min="1" max="5" step="0.1">
+                </label>
+                <label class="modal__field">
+                    <span class="modal__label">Cover image URL</span>
+                    <input type="url" name="img" class="modal__input" placeholder="https://...">
+                </label>
+                <label class="modal__field">
+                    <span class="modal__label">Description</span>
+                    <textarea name="description" class="modal__input modal__textarea"></textarea>
+                </label>
+                <div class="modal__row">
+                    <label class="modal__field">
+                        <span class="modal__label">Pages</span>
+                        <input type="number" name="pageCount" class="modal__input" min="1">
+                    </label>
+                    <label class="modal__field">
+                        <span class="modal__label">Publisher</span>
+                        <input type="text" name="publisher" class="modal__input">
+                    </label>
+                    <label class="modal__field">
+                        <span class="modal__label">Year</span>
+                        <input type="text" name="year" class="modal__input" placeholder="2024">
+                    </label>
+                </div>
+                <button type="submit" class="btn btn--orange modal__submit">Add book</button>
+            </form>
+        </div>
+    </div>
+
     <script type="module" th:src="@{/script/script.js}"></script>
 </body>
 
